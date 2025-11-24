@@ -2,50 +2,30 @@ package com.nicolas.inventariocrud_springboot.controller;
 
 import com.nicolas.inventariocrud_springboot.model.Producto;
 import com.nicolas.inventariocrud_springboot.repository.ProductoRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@Controller
+@RestController
+@RequestMapping("/api/productos")
+@CrossOrigin(origins = "http://localhost:3000") // Permite que React haga peticiones
 public class ProductoController {
 
-    @Autowired
-    private ProductoRepository productoRepository;
+    private final ProductoRepository productoRepository;
 
-    // Mostrar todos los productos
-    @GetMapping("/")
-    public String index(Model model) {
-        List<Producto> productos = productoRepository.findAll();
-        model.addAttribute("productos", productos);
-        return "index";
+    public ProductoController(ProductoRepository productoRepository) {
+        this.productoRepository = productoRepository;
     }
 
-    // Formulario para agregar producto
-    @GetMapping("/agregar")
-    public String mostrarFormularioAgregar(Model model) {
-        model.addAttribute("producto", new Producto());
-        return "agregarProducto";
+    // GET /api/productos
+    @GetMapping
+    public List<Producto> listarProductos() {
+        return productoRepository.findAll();
     }
 
-    // Guardar producto
-    @PostMapping("/guardar")
-    public String guardarProducto(@ModelAttribute Producto producto) {
-        productoRepository.save(producto);
-        return "redirect:/exito";
-    }
-
-    // Página de éxito
-    @GetMapping("/exito")
-    public String exito() {
-        return "exito";
-    }
-
-    // Página de error
-    @GetMapping("/error")
-    public String error() {
-        return "error";
+    // POST /api/productos
+    @PostMapping
+    public Producto agregarProducto(@RequestBody Producto producto) {
+        return productoRepository.save(producto);
     }
 }
