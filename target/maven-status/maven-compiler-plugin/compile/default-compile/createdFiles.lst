@@ -1,0 +1,4 @@
+com\nicolas\inventariocrud_springboot\InventarioCrudApplication.class
+com\nicolas\inventariocrud_springboot\controller\ProductoController.class
+com\nicolas\inventariocrud_springboot\model\Producto.class
+com\nicolas\inventariocrud_springboot\repository\ProductoRepository.class
